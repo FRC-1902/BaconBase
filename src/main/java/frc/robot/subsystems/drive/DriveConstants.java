@@ -59,7 +59,8 @@ public final class DriveConstants {
       int steerId,
       int encoderId,
       Rotation2d encoderOffset,
-      Translation2d location) {}
+      Translation2d location,
+      boolean invertSteerMotor) {}
 
   // TODO: MODULE HARDWARE PRESET
   // Set HARDWARE below to the preset that matches the robot, or add a new preset with the
@@ -128,29 +129,33 @@ public final class DriveConstants {
         9,
         10,
         43,
-        Rotation2d.fromRadians(1.181),
-        new Translation2d(Inches.of(12), Inches.of(12))),
+        Rotation2d.fromRadians(1.2348545342479411 - Math.PI),
+        new Translation2d(Inches.of(12), Inches.of(12)),
+        false),
     new ModuleSetup(
         "FrontRight",
         6,
         5,
         40,
-        Rotation2d.fromRadians(2.203),
-        new Translation2d(Inches.of(12), Inches.of(-12))),
+        Rotation2d.fromRadians(2.359262451768116),
+        new Translation2d(Inches.of(12), Inches.of(-12)),
+        true),
     new ModuleSetup(
         "BackLeft",
         1,
         2,
         42,
-        Rotation2d.fromRadians(0.084),
-        new Translation2d(Inches.of(-12), Inches.of(12))),
+        Rotation2d.fromRadians(0.04601942363656923),
+        new Translation2d(Inches.of(-12), Inches.of(12)),
+        false),
     new ModuleSetup(
         "BackRight",
         11,
         4,
         46,
-        Rotation2d.fromRadians(-1.416),
-        new Translation2d(Inches.of(-12), Inches.of(-12)))
+        Rotation2d.fromRadians(-1.4925633066127288),
+        new Translation2d(Inches.of(-12), Inches.of(-12)),
+        false)
   };
 
   public static final int PIGEON_ID = 21;

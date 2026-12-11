@@ -175,7 +175,7 @@ public class ModuleIOSpark implements ModuleIO {
     double steerPositionFactor = 2.0 * Math.PI / hardware.steerRatio();
     SparkBaseConfig steerConfig = createConfig(steerControllerType);
     steerConfig
-        .inverted(hardware.steerInverted())
+        .inverted(hardware.steerInverted() != setup.invertSteerMotor())
         .idleMode(IdleMode.kBrake)
         .smartCurrentLimit(DriveConstants.STEER_CURRENT_LIMIT)
         .voltageCompensation(NOMINAL_VOLTAGE);
